@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Initiatives & Impact Showcase</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .green-initiatives-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+        
+        .green-section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .green-section-title h2 {
+            font-size: 2.5rem;
+            color: #2d5a27;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .green-section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(to right, #2d5a27, #7bb062);
+            bottom: -10px;
+            left: 20%;
+        }
+        
+        .green-section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+            line-height: 1.6;
+        }
+        
+        /* Enhanced Initiatives Grid */
+        .green-initiatives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .green-initiative-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .green-initiative-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .green-card-header {
+            padding: 2rem 2rem 1.5rem;
+            position: relative;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .green-card-header.tree-planting {
+            background: linear-gradient(135deg, #2d5a27, #4a7c3a);
+        }
+        
+        .green-card-header.bee-keeping {
+            background: linear-gradient(135deg, #ffb347, #ffcc33);
+        }
+        
+        .green-card-header.landscaping {
+            background: linear-gradient(135deg, #1a6e3a, #3a9e5f);
+        }
+        
+        .green-card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .green-initiative-card:hover .green-card-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .green-card-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .green-card-header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        .green-card-content {
+            padding: 1.8rem 2rem 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .green-card-content p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .green-benefits-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .green-benefits-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #eee;
+            color: #666;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .green-initiative-card:hover .green-benefits-list li {
+            transform: translateX(5px);
+        }
+        
+        .green-benefits-list li i {
+            color: #2d5a27;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .green-btn {
+            display: inline-block;
+            background: #2d5a27;
+            color: white;
+            padding: 0.9rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            align-self: flex-start;
+            margin-top: auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .green-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .green-btn:hover:before {
+            left: 100%;
+        }
+        
+        .green-btn:hover {
+            background: #1e3f1a;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(45, 90, 39, 0.2);
+        }
+        
+        .green-btn.bee-btn {
+            background: #ffb347;
+        }
+        
+        .green-btn.bee-btn:hover {
+            background: #e6992e;
+            box-shadow: 0 7px 15px rgba(255, 179, 71, 0.2);
+        }
+        
+        .green-btn.landscape-btn {
+            background: #1a6e3a;
+        }
+        
+        .green-btn.landscape-btn:hover {
+            background: #12572e;
+            box-shadow: 0 7px 15px rgba(26, 110, 58, 0.2);
+        }
+        
+        /* Impact Showcase Section */
+        .green-impact-section {
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .green-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .green-showcase-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .green-showcase-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .green-image-container {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .green-showcase-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .green-showcase-card:hover .green-showcase-image {
+            transform: scale(1.1);
+        }
+        
+        .green-before-after-label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(45, 90, 39, 0.9);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .green-showcase-card:hover .green-before-after-label {
+            background: rgba(45, 90, 39, 1);
+            transform: translateY(-2px);
+        }
+        
+        .green-map-container {
+            height: 300px;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .green-map-placeholder {
+            text-align: center;
+            padding: 2rem;
+            max-width: 80%;
+        }
+        
+        .green-map-placeholder i {
+            font-size: 4rem;
+            color: #2d5a27;
+            margin-bottom: 1.5rem;
+            transition: transform 0.5s ease;
+        }
+        
+        .green-map-container:hover .green-map-placeholder i {
+            transform: rotate(15deg) scale(1.1);
+        }
+        
+        .green-map-placeholder h3 {
+            font-size: 1.8rem;
+            color: #2d5a27;
+            margin-bottom: 1rem;
+        }
+        
+        .green-map-placeholder p {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .green-project-marker {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #2d5a27;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 0 4px rgba(45, 90, 39, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+        
+        .green-project-marker:hover {
+            transform: scale(1.5);
+            background: #1e3f1a;
+            box-shadow: 0 0 0 6px rgba(45, 90, 39, 0.4);
+            z-index: 10;
+        }
+        
+        .green-project-marker.pulse {
+            animation: green-pulse 2s infinite;
+        }
+        
+        .green-project-info {
+            position: absolute;
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            width: 280px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            z-index: 100;
+            border: 1px solid rgba(45, 90, 39, 0.1);
+        }
+        
+        .green-project-info.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .green-project-info h4 {
+            color: #2d5a27;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .green-project-info p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        .green-close-info {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s, transform 0.2s;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .green-close-info:hover {
+            color: #2d5a27;
+            background: rgba(45, 90, 39, 0.1);
+            transform: rotate(90deg);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .green-initiatives-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .green-showcase-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .green-initiatives-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .green-showcase-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .green-section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .green-card-header, .green-card-content {
+                padding: 1.5rem;
+            }
+            
+            .green-card-header h3 {
+                font-size: 1.6rem;
+            }
+            
+            .green-card-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Animations */
+        @keyframes green-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(45, 90, 39, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(45, 90, 39, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(45, 90, 39, 0); }
+        }
+        
+        @keyframes green-fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        .green-animate-fade-in-up {
+            animation: green-fadeInUp 0.6s ease-out forwards;
+        }
+        
+        /* ========== ENHANCED FOOTER STYLES ========== */
+        .green-footer {
+            background: linear-gradient(135deg, #0f2c14 0%, #1a4b23 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .green-footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #2d5a27, #7bb062);
+        }
+        
+        .green-footer:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 L100 20 L100 0 C80 5, 60 10, 40 15, 20 20, 0 20 Z' fill='%231a3f1a'/%3E%3C/svg%3E") repeat-x bottom;
+            opacity: 0.3;
+        }
+        
+        .green-footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .green-footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .green-footer-column {
+            padding: 0 1rem;
+        }
+        
+        .green-footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: #a3d977;
+            position: relative;
+            padding-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .green-footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: #7bb062;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .green-footer-about p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .green-footer-links {
+            list-style: none;
+        }
+        
+        .green-footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .green-footer-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .green-footer-links a:hover {
+            color: #a3d977;
+            transform: translateX(5px);
+        }
+        
+        .green-footer-links i {
+            margin-right: 10px;
+            color: #7bb062;
+            font-size: 0.9rem;
+            width: 20px;
+        }
+        
+        .green-footer-contact p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .green-footer-contact i {
+            margin-right: 12px;
+            color: #7bb062;
+            font-size: 1rem;
+            width: 20px;
+            margin-top: 3px;
+        }
+        
+        .green-footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .green-footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .green-footer-social a:hover {
+            background: #7bb062;
+            transform: translateY(-5px);
+            color: #0f2c14;
+        }
+        
+        .green-footer-newsletter p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .green-newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .green-newsletter-input {
+            padding: 0.9rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .green-newsletter-input:focus {
+            outline: none;
+            border-color: #7bb062;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .green-newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .green-newsletter-btn {
+            padding: 0.9rem 1.5rem;
+            background: #7bb062;
+            color: #0f2c14;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .green-newsletter-btn:hover {
+            background: #a3d977;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(123, 176, 98, 0.3);
+        }
+        
+        .green-footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+        
+        .green-footer-bottom a {
+            color: #a3d977;
+            text-decoration: none;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .green-footer-bottom a:hover {
+            color: #7bb062;
+            text-decoration: underline;
+        }
+        
+        /* Footer Responsive */
+        @media (max-width: 768px) {
+            .green-footer {
+                padding: 3rem 0 1.5rem;
+            }
+            
+            .green-footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+                text-align: center;
+            }
+            
+            .green-footer-column h3:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .green-footer-social {
+                justify-content: center;
+            }
+            
+            .green-footer-links a {
+                justify-content: center;
+            }
+            
+            .green-footer-contact p {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Green Initiatives Section -->
+    <div class="green-initiatives-container">
+        <div class="green-impact-section">
+            <div class="green-section-title">
+                <h2>Our Impact in Action</h2>
+                <p>See the tangible results of our environmental initiatives through before-and-after transformations, project locations, and measurable outcomes.</p>
+            </div>
+            
+            <!-- Project Showcase -->
+            <div class="green-showcase-grid">
+                <div class="green-showcase-card">
+                    <div class="green-image-container">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Reforestation Project" class="green-showcase-image">
+                        <div class="green-before-after-label">Before → After</div>
+                    </div>
+                    <div class="green-card-content">
+                        <h3 style="margin-bottom: 0.8rem; color: #2d5a27;">Reforestation Success</h3>
+                        <p>Transformed 12 hectares of degraded land into thriving forest ecosystems in the Amazon basin.</p>
+                        <a href="#" class="green-btn" style="margin-top: 1rem;">View Project</a>
+                    </div>
+                </div>
+                
+                <div class="green-showcase-card">
+                    <div class="green-image-container">
+                        <img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Urban Garden" class="green-showcase-image">
+                        <div class="green-before-after-label">Before → After</div>
+                    </div>
+                    <div class="green-card-content">
+                        <h3 style="margin-bottom: 0.8rem; color: #2d5a27;">Urban Green Spaces</h3>
+                        <p>Converted abandoned urban lots into vibrant community gardens with native plant species.</p>
+                        <a href="#" class="green-btn landscape-btn" style="margin-top: 1rem;">View Project</a>
+                    </div>
+                </div>
+                
+                <div class="green-showcase-card">
+                    <div class="green-image-container">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Beekeeping" class="green-showcase-image">
+                        <div class="green-before-after-label">Before → After</div>
+                    </div>
+                    <div class="green-card-content">
+                        <h3 style="margin-bottom: 0.8rem; color: #2d5a27;">Pollinator Sanctuaries</h3>
+                        <p>Established 15 pollinator gardens that increased local bee populations by 200% in one year.</p>
+                        <a href="#" class="green-btn bee-btn" style="margin-top: 1rem;">View Project</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Interactive Map -->
+            <div class="green-map-container" id="greenMapContainer">
+                <div class="green-map-placeholder">
+                    <i class="fas fa-globe-americas"></i>
+                    <h3>Our Project Locations</h3>
+                    <p>Explore our environmental initiatives across different regions. Click on the markers to learn more about each project.</p>
+                </div>
+                
+                <!-- Project Markers -->
+                <div class="green-project-marker pulse" style="top: 30%; left: 25%;" data-green-project="1">1</div>
+                <div class="green-project-marker" style="top: 45%; left: 60%;" data-green-project="2">2</div>
+                <div class="green-project-marker" style="top: 70%; left: 40%;" data-green-project="3">3</div>
+                <div class="green-project-marker" style="top: 20%; left: 80%;" data-green-project="4">4</div>
+                
+                <!-- Project Info Popups -->
+                <div class="green-project-info" id="greenProject1">
+                    <button class="green-close-info">&times;</button>
+                    <h4>Amazon Reforestation</h4>
+                    <p>Planted 25,000 native trees across 12 hectares of degraded rainforest land.</p>
+                </div>
+                <div class="green-project-info" id="greenProject2">
+                    <button class="green-close-info">&times;</button>
+                    <h4>Urban Green Corridors</h4>
+                    <p>Created interconnected green spaces in metropolitan areas to support urban wildlife.</p>
+                </div>
+                <div class="green-project-info" id="greenProject3">
+                    <button class="green-close-info">&times;</button>
+                    <h4>Highland Bee Sanctuaries</h4>
+                    <p>Established pollinator habitats in mountainous regions to protect endangered bee species.</p>
+                </div>
+                <div class="green-project-info" id="greenProject4">
+                    <button class="green-close-info">&times;</button>
+                    <h4>Coastal Restoration</h4>
+                    <p>Restored mangrove ecosystems to protect shorelines and support marine biodiversity.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Enhanced Footer -->
+    <footer class="green-footer">
+        <div class="green-footer-container">
+            <div class="green-footer-grid">
+                <div class="green-footer-column green-footer-about">
+                    <h3>Green Initiatives</h3>
+                    <p>We're dedicated to creating sustainable environments through innovative tree planting, beekeeping, and ecological landscaping projects worldwide.</p>
+                    <div class="green-footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="green-footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="green-footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tree Planting Projects</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Beekeeping Initiatives</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Landscaping Services</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Community Gardens</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Educational Programs</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Volunteer Opportunities</a></li>
+                    </ul>
+                </div>
+                
+                <div class="green-footer-column green-footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Green Street, Eco City, EC 12345</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-GREEN</p>
+                    <p><i class="fas fa-envelope"></i> info@greeninitiatives.org</p>
+                    <p><i class="fas fa-clock"></i> Mon-Fri: 9am-6pm | Sat: 10am-4pm</p>
+                </div>
+                
+                <div class="green-footer-column">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe to our newsletter for the latest updates on environmental projects and initiatives.</p>
+                    <form class="green-newsletter-form">
+                        <input type="email" class="green-newsletter-input" placeholder="Your email address" required>
+                        <button type="submit" class="green-newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="green-footer-bottom">
+                <p>&copy; <span id="green-current-year">2023</span> Green Initiatives. All rights reserved. | 
+                <a href="#">Privacy Policy</a> | 
+                <a href="#">Terms of Service</a> | 
+                <a href="#">Cookie Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Interactive Map Markers
+            const greenMarkers = document.querySelectorAll('.green-project-marker');
+            const greenInfoPopups = document.querySelectorAll('.green-project-info');
+            const greenCloseButtons = document.querySelectorAll('.green-close-info');
+            
+            greenMarkers.forEach(marker => {
+                marker.addEventListener('click', function() {
+                    const projectId = this.getAttribute('data-green-project');
+                    const popup = document.getElementById(`greenProject${projectId}`);
+                    
+                    // Close any open popups
+                    greenInfoPopups.forEach(popup => {
+                        popup.classList.remove('active');
+                    });
+                    
+                    // Remove pulse from all markers
+                    greenMarkers.forEach(m => m.classList.remove('pulse'));
+                    
+                    // Open selected popup
+                    popup.classList.add('active');
+                    
+                    // Add pulse to clicked marker
+                    this.classList.add('pulse');
+                });
+            });
+            
+            greenCloseButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const popup = this.closest('.green-project-info');
+                    popup.classList.remove('active');
+                    
+                    // Restore pulse to first marker
+                    greenMarkers[0].classList.add('pulse');
+                });
+            });
+            
+            // Close popup when clicking outside
+            document.getElementById('greenMapContainer').addEventListener('click', (e) => {
+                if (e.target.classList.contains('green-map-container') || 
+                    e.target.classList.contains('green-map-placeholder') ||
+                    e.target.closest('.green-map-placeholder')) {
+                    greenInfoPopups.forEach(popup => {
+                        popup.classList.remove('active');
+                    });
+                    
+                    // Restore pulse to first marker
+                    greenMarkers[0].classList.add('pulse');
+                }
+            });
+            
+            // Add ripple effect to buttons
+            const greenButtons = document.querySelectorAll('.green-btn');
+            greenButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const x = e.clientX - e.target.getBoundingClientRect().left;
+                    const y = e.clientY - e.target.getBoundingClientRect().top;
+                    
+                    const ripple = document.createElement('span');
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    ripple.classList.add('green-ripple');
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+            
+            // Add CSS for ripple effect
+            const greenStyle = document.createElement('style');
+            greenStyle.textContent = `
+                .green-btn .green-ripple {
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.4);
+                    transform: scale(0);
+                    animation: green-ripple-animation 0.6s linear;
+                }
+                
+                @keyframes green-ripple-animation {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(greenStyle);
+            
+            // Newsletter Form Submission
+            const greenNewsletterForm = document.querySelector('.green-newsletter-form');
+            if (greenNewsletterForm) {
+                greenNewsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const emailInput = this.querySelector('.green-newsletter-input');
+                    
+                    if (emailInput.value) {
+                        // Show success message
+                        const originalBtnText = this.querySelector('.green-newsletter-btn').textContent;
+                        const submitBtn = this.querySelector('.green-newsletter-btn');
+                        submitBtn.textContent = 'Subscribed!';
+                        submitBtn.style.background = '#a3d977';
+                        
+                        // Reset after 2 seconds
+                        setTimeout(() => {
+                            submitBtn.textContent = originalBtnText;
+                            submitBtn.style.background = '';
+                            emailInput.value = '';
+                        }, 2000);
+                    }
+                });
+            }
+            
+            // Update current year in footer
+            const greenCurrentYear = document.getElementById('green-current-year');
+            if (greenCurrentYear) {
+                greenCurrentYear.textContent = new Date().getFullYear();
+            }
+            
+            // Add hover effect to showcase cards
+            const greenShowcaseCards = document.querySelectorAll('.green-showcase-card');
+            greenShowcaseCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '5';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
